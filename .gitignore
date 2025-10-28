@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment (if you use one named venv)
+venv/
+
+# Sensitive API keys
+.env
+
+# Local vector database
+chroma_db_local/
+
+# OS files
+.DS_Store
+Thumbs.db

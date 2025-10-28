@@ -1,0 +1,26 @@
+# Core framework for gluing components together
+langchain
+langchain-core
+
+# Partner packages for specific integrations
+langchain-openai       # For OpenAI's LLM and embedding models
+langchain-google-genai  # for gemini LLM
+# For connecting to Hugging Face embedding models
+langchain-huggingface
+langchain-ollama
+langchain-community    # For community-built loaders (like our PDF reader)
+langchain-chroma       # For the Chroma vector database
+langchain-text-splitters # For the advanced text chunking
+
+# Add this if using local Hugging Face embeddings
+sentence-transformers
+
+# The vector database itself
+chromadb
+
+# PDF and Audio processing
+pypdf                  # The library PyPDFLoader uses under the hood
+openai-whisper         # OpenAI's speech-to-text model
+
+# Utility for managing API keys
+python-dotenv

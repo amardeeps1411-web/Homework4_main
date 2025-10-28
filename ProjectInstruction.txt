@@ -1,0 +1,37 @@
+
+Step 1: 
+This is our "shopping list" of Python packages. Create a file named requirements.txt and paste this in:
+Now, open your terminal and run this command to install everything:
+    pip install -r requirements.txt
+
+
+
+Step 2:
+Install ffmpeg
+Go to this website: https://www.gyan.dev/ffmpeg/builds/ (This is one of the official build providers linked on the main ffmpeg.org website).
+Scroll down to the "release builds" section.
+Find the file named ffmpeg-release-essentials.zip and click it to download. It's a large file (around 100 MB).
+
+Find the bin Folder Path
+Click into the folder you just unzipped. You should see a folder inside named bin.
+The bin folder is the one that contains ffmpeg.exe.
+Click into the bin folder.
+Click in the address bar at the top of the File Explorer and copy that full path. It will be something like: D:\tools\ffmpeg-6.1.1-full_build\bin
+
+b: Add the bin Path to your Environment PATH
+   In the Windows search bar, type env.
+   Click on "Edit the system environment variables".
+    A "System Properties" window will open. Click the "Environment Variables..." button at the bottom.
+    In the top box ("User variables for [your_username]"), find the variable named Path.
+    Click on Path to highlight it, then click the "Edit..." button.
+    Click "New". This adds a new, blank line.
+    Paste the bin folder path you copied in Step 2 (e.g., D:\tools\ffmpeg-6.1.1-full_build\bin).
+    Click "OK" on all the windows to close them and save your changes.
+
+c: Verify the Installation
+    This is the most important step!
+    CLOSE any open terminal or command prompt windows. This is mandatory. They won't see the new PATH until you restart them.
+    Open a brand new terminal (or Command Prompt).
+    Type the following command and press Enter:
+    ffmpeg -version
+    If it prints out a bunch of version information (e.g., ffmpeg version 6.1.1...), you did it correctly! Your Python script will now be able to find and use ffmpeg.
