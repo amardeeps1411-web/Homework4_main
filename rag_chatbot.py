@@ -39,8 +39,8 @@ from langchain_core.output_parsers import StrOutputParser
 
 # --- File Paths ---
 # Variables (in ALL_CAPS) to hold the paths to our files
-#PDF_PATH = "knowledge_base/Databases_for_GenAI.pdf"
-PDF_PATH = "knowledge_base/quotes100.pdf"
+PDF_PATH = "knowledge_base/Databases_for_GenAI.pdf"
+#PDF_PATH = "knowledge_base/quotes100.pdf"
 AUDIO_PATH = "knowledge_base/lecture_audio.mp3"
 CHROMA_DB_PATH = "./chroma_db"  # A folder to save our database
 
@@ -162,41 +162,34 @@ def load_and_process_data():
         print("Please make sure the file is in the 'knowledge_base' directory.")
 
 
-# --- Part 2: Load Audio ---
-    # 11. Another safety net for the audio file
-   # try:
-       # print("Loading Whisper model (this may take a moment)...")
-        # 12. Load the 'base' whisper model. This is a one-time setup.
-       # whisper_model = whisper.load_model("base")
-       # print("Transcribing audio... (this can take a while for large files)")
+#--- Load Audio ---
+#--    11. Another safety net for the audio file
+    try:
+        print("Loading Whisper model (this may take a moment)...")
+        #Load the 'base' whisper model. This is a one-time setup.
+        whisper_model = whisper.load_model("base")
+        print("Transcribing audio... (this can take a while for large files)")
         
-        # 13. Tell the model to transcribe the audio file.
-        #     This is the slow part that does all the work.
-        #result = whisper_model.transcribe(AUDIO_PATH)
+        result = whisper_model.transcribe(AUDIO_PATH)
         
-        # 14. The 'result' is a dictionary. We only need the
-        #     'text' part, so we save it to a variable.
-        #transcription = result["text"]
+        transcription = result["text"]
         
-        # 15. Now, we manually create a 'Document' object.
-        #     This standardizes it, just like the PDF pages.
-        # audio_doc = Document(
-        #     page_content=transcription, # The main text
-        #     metadata={"source": os.path.basename(AUDIO_PATH)} # The tag
-        # )
+        audio_doc = Document(
+            page_content=transcription, # The main text
+            metadata={"source": os.path.basename(AUDIO_PATH)} # The tag
+        )
         
-        # 16. Add our single new audio document to the main list
-    #     documents.append(audio_doc)
-    #     print(f"Successfully transcribed and loaded audio from {AUDIO_PATH}")
+        documents.append(audio_doc)
+        print(f"Successfully transcribed and loaded audio from {AUDIO_PATH}")
 
-    # # 17. The safety net for the audio transcription
-    # except Exception as e:
-    #     print(f"Error transcribing audio {AUDIO_PATH}: {e}")
-    #     print("Please make sure 'ffmpeg' is installed on your system.")
+    #The safety net for the audio transcription
+    except Exception as e:
+        print(f"Error transcribing audio {AUDIO_PATH}: {e}")
+        print("Please make sure 'ffmpeg' is installed on your system.")
 
     
-    # 18. Finally, the function "returns" (gives back)
-    #     the complete list of documents.
+    # Finally, the function "returns" (gives back)
+    # the complete list of documents.
     return documents
 
 
